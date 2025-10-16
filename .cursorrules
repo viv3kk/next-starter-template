@@ -1,0 +1,178 @@
+# Cursor Rules for Next.js + React Project
+# This file contains linting, formatting, and best practice rules
+
+## Next.js Specific Rules
+
+### Project Structure
+- Always use the App Router (`src/app/`) over Pages Router
+- Use `layout.tsx` for shared layouts and `page.tsx` for route pages
+- Place reusable logic in `lib/` directory
+- Keep components in `components/` directory with feature-based organization
+- Use `loading.tsx` and `error.tsx` for route-specific loading and error states
+
+### API Routes
+- Use `route.ts` files for API endpoints in the App Router
+- Prefer Server Components over Client Components when possible
+- Use `'use client'` directive only when necessary (browser APIs, event handlers, state)
+- Implement proper error handling in API routes with try/catch blocks
+
+### Performance
+- Use `next/image` for all images with proper `width` and `height` props
+- Implement proper loading states with `loading.tsx` files
+- Use `next/font` for font optimization
+- Avoid blocking the main thread with heavy computations
+
+## React Specific Rules
+
+### Component Design
+- Use functional components with hooks over class components
+- Follow single responsibility principle - one component, one purpose
+- Keep components small and focused (under 200 lines preferred)
+- Use custom hooks for reusable logic
+- Implement proper prop types with TypeScript interfaces
+
+### State Management
+- Use `useState` for local component state
+- Use `useReducer` for complex state logic
+- Use `useContext` sparingly and prefer props drilling over prop drilling
+- Avoid prop drilling with custom hooks or state management libraries when appropriate
+
+### Hooks Rules
+- Always use hooks at the top level of components
+- Never call hooks inside loops, conditions, or nested functions
+- Use `useEffect` cleanup functions properly
+- Prefer `useCallback` and `useMemo` for expensive computations
+- Use `useRef` for mutable values that don't trigger re-renders
+
+## Clean Code & SOLID Principles
+
+### Single Responsibility Principle (SRP)
+- Each function/class/component should have only one reason to change
+- Break down large components into smaller, focused components
+- Extract reusable logic into custom hooks or utility functions
+
+### Open/Closed Principle (OCP)
+- Components should be open for extension but closed for modification
+- Use props and composition over direct modifications
+- Prefer render props or compound components pattern
+
+### Liskov Substitution Principle (LSP)
+- Ensure component variants are substitutable for their base components
+- Maintain consistent prop interfaces across similar components
+- Use TypeScript to enforce interface contracts
+
+### Interface Segregation Principle (ISP)
+- Break down large interfaces into smaller, focused ones
+- Avoid creating components that require unused props
+- Use composition over large, multi-purpose components
+
+### Dependency Inversion Principle (DIP)
+- Depend on abstractions (interfaces/types) rather than concretions
+- Use dependency injection patterns when appropriate
+- Keep components loosely coupled
+
+## Code Style & Formatting
+
+### Naming Conventions
+- Use PascalCase for components and interfaces
+- Use camelCase for functions, variables, and hooks
+- Use kebab-case for file names
+- Use UPPER_SNAKE_CASE for constants
+- Use descriptive names that explain intent
+
+### Code Organization
+- Group related imports together
+- Separate component logic from rendering logic
+- Use early returns to reduce nesting
+- Keep lines under 80-100 characters when possible
+
+### Error Handling
+- Always handle errors in async operations
+- Use proper error boundaries for component errors
+- Provide meaningful error messages
+- Log errors appropriately based on environment
+
+## TypeScript Best Practices
+
+### Type Definitions
+- Use strict TypeScript configuration
+- Prefer interfaces over types for object definitions
+- Use union types (`|`) for mutually exclusive values
+- Use optional properties (`?`) for non-required props
+- Avoid `any` type - use `unknown` when type cannot be determined
+
+### Generic Constraints
+- Use generics to create reusable, type-safe components
+- Constrain generics appropriately (`extends` keyword)
+- Use conditional types for complex type logic
+
+## Testing Guidelines
+
+### Component Testing
+- Write tests for all components using React Testing Library
+- Test user interactions, not implementation details
+- Use `@testing-library/user-event` for user interaction testing
+- Mock external dependencies appropriately
+
+### Hook Testing
+- Test custom hooks in isolation
+- Use `renderHook` from `@testing-library/react-hooks`
+- Test all possible hook states and edge cases
+
+## Performance Optimization
+
+### Rendering Optimization
+- Use `React.memo` for expensive components
+- Implement proper `key` props in lists
+- Avoid inline functions in render methods
+- Use `useMemo` for expensive calculations
+- Use `useCallback` for event handlers passed to child components
+
+### Bundle Optimization
+- Use dynamic imports for code splitting (`next/dynamic`)
+- Lazy load heavy components
+- Analyze bundle size regularly
+- Remove unused dependencies
+
+## Accessibility (a11y)
+
+### ARIA Guidelines
+- Use semantic HTML elements
+- Provide `alt` text for images
+- Use proper heading hierarchy
+- Implement focus management for interactive elements
+- Use `aria-label` and `aria-labelledby` for screen readers
+
+### Keyboard Navigation
+- Ensure all interactive elements are keyboard accessible
+- Implement proper focus indicators
+- Use `tabIndex` appropriately
+- Handle keyboard events for custom components
+
+## Security Considerations
+
+### Input Validation
+- Validate all user inputs on both client and server
+- Sanitize user-generated content
+- Use proper encoding for dynamic content
+- Implement rate limiting for API endpoints
+
+### Authentication & Authorization
+- Implement proper authentication flows
+- Use secure session management
+- Validate permissions on both client and server
+- Handle authentication errors gracefully
+
+## Documentation
+
+### Code Comments
+- Document complex business logic
+- Add JSDoc comments for public APIs
+- Explain non-obvious code decisions
+- Keep comments up-to-date with code changes
+
+### README Updates
+- Document new features and APIs
+- Include setup and development instructions
+- Update environment variable documentation
+- Maintain API documentation
